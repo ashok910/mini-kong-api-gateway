@@ -1,0 +1,84 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: kong_postgres
+    environment:
+      POSTGRES_USER: kong
+      POSTGRES_PASSWORD: kong_secret
+      POSTGRES_DB: kong_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kong"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: kong_redis
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  gateway:
+    build:
+      context: ./gateway
+      dockerfile: Dockerfile
+    container_name: kong_gateway
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - POSTGRES_URL=postgresql://kong:kong_secret@postgres:5432/kong_db
+      - REDIS_URL=redis://redis:6379
+      - JWT_SECRET=super_secret_jwt_key_change_in_production
+      - ADMIN_API_KEY=admin-master-key-2024
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./gateway/src:/app/src
+    restart: unless-stopped
+
+  dashboard:
+    build:
+      context: ./admin-dashboard
+      dockerfile: Dockerfile
+    container_name: kong_dashboard
+    ports:
+      - "5173:80"
+    depends_on:
+      - gateway
+    restart: unless-stopped
+
+  # Example mock backend service to proxy
+  mock-service:
+    image: node:20-alpine
+    container_name: kong_mock_service
+    working_dir: /app
+    command: sh -c "npm init -y && npm install express && node server.js"
+    volumes:
+      - ./docker/mock-service.js:/app/server.js
+    ports:
+      - "4000:4000"
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:

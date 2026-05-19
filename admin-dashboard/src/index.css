@@ -1,0 +1,226 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #080c10;
+  --surface: #0d1117;
+  --surface-2: #111827;
+  --border: #1a2332;
+  --border-bright: #243347;
+  --accent: #00d4aa;
+  --accent-dim: #00a87e;
+  --red: #ff4d6d;
+  --yellow: #ffd60a;
+  --blue: #3d9df3;
+  --purple: #a78bfa;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background-color: var(--bg);
+  color: #e2e8f0;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: #1a2332; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #243347; }
+
+/* Grid scanlines effect on background */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: 
+    linear-gradient(rgba(0, 212, 170, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 170, 0.015) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#root { position: relative; z-index: 1; }
+
+/* Custom components */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.card-hover {
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.card-hover:hover {
+  border-color: var(--border-bright);
+  box-shadow: 0 0 20px rgba(0, 212, 170, 0.05);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.05em;
+}
+
+.badge-green { background: rgba(0, 212, 170, 0.12); color: #00d4aa; border: 1px solid rgba(0, 212, 170, 0.2); }
+.badge-red { background: rgba(255, 77, 109, 0.12); color: #ff4d6d; border: 1px solid rgba(255, 77, 109, 0.2); }
+.badge-yellow { background: rgba(255, 214, 10, 0.1); color: #ffd60a; border: 1px solid rgba(255, 214, 10, 0.2); }
+.badge-blue { background: rgba(61, 157, 243, 0.12); color: #3d9df3; border: 1px solid rgba(61, 157, 243, 0.2); }
+.badge-purple { background: rgba(167, 139, 250, 0.12); color: #a78bfa; border: 1px solid rgba(167, 139, 250, 0.2); }
+.badge-gray { background: rgba(100, 116, 139, 0.15); color: #94a3b8; border: 1px solid rgba(100, 116, 139, 0.2); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  border: 1px solid transparent;
+  outline: none;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #080c10;
+  font-weight: 600;
+}
+.btn-primary:hover { background: #00e6b8; box-shadow: 0 0 20px rgba(0, 212, 170, 0.3); }
+
+.btn-secondary {
+  background: transparent;
+  color: #94a3b8;
+  border-color: var(--border);
+}
+.btn-secondary:hover { border-color: var(--border-bright); color: #e2e8f0; background: rgba(255,255,255,0.03); }
+
+.btn-danger {
+  background: rgba(255, 77, 109, 0.1);
+  color: #ff4d6d;
+  border-color: rgba(255, 77, 109, 0.2);
+}
+.btn-danger:hover { background: rgba(255, 77, 109, 0.2); }
+
+.btn-sm { padding: 5px 10px; font-size: 12px; }
+
+.input {
+  width: 100%;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: #e2e8f0;
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  transition: border-color 0.15s;
+  outline: none;
+}
+.input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.08); }
+.input::placeholder { color: #4a5568; }
+
+.label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: #718096;
+  margin-bottom: 6px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Method badges */
+.method-get { color: #00d4aa; }
+.method-post { color: #3d9df3; }
+.method-put { color: #ffd60a; }
+.method-delete { color: #ff4d6d; }
+.method-patch { color: #a78bfa; }
+
+/* Status code colors */
+.status-2xx { color: #00d4aa; }
+.status-3xx { color: #ffd60a; }
+.status-4xx { color: #ffa500; }
+.status-5xx { color: #ff4d6d; }
+
+/* Glow effects */
+.glow-accent { text-shadow: 0 0 20px rgba(0, 212, 170, 0.5); }
+.glow-red { text-shadow: 0 0 20px rgba(255, 77, 109, 0.5); }
+
+/* Animated stat counter */
+@keyframes countUp { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+.stat-value { animation: countUp 0.5s ease-out; }
+
+/* Live indicator */
+@keyframes liveBlip {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+.live-dot { animation: liveBlip 1.5s ease-in-out infinite; }
+
+/* Table */
+.table-row { 
+  transition: background 0.1s;
+}
+.table-row:hover { background: rgba(255,255,255,0.02); }
+
+/* Tooltip */
+.tooltip { position: relative; }
+.tooltip::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1a2332;
+  color: #e2e8f0;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+  z-index: 100;
+  margin-bottom: 4px;
+}
+.tooltip:hover::after { opacity: 1; }
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 12, 16, 0.85);
+  backdrop-filter: blur(4px);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+@keyframes slideIn { from { opacity: 0; transform: translateY(16px) scale(0.98) } to { opacity: 1; transform: translateY(0) scale(1) } }
+
+.modal-content {
+  background: var(--surface);
+  border: 1px solid var(--border-bright);
+  border-radius: 16px;
+  padding: 28px;
+  width: min(560px, 95vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slideIn 0.25s ease-out;
+  box-shadow: 0 25px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,212,170,0.05);
+}
